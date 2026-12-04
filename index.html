@@ -336,14 +336,6 @@ section{padding:clamp(5rem,10vw,8.5rem) max(var(--gutter),calc((100% - var(--pag
 .services .sec-head h2,.about .sec-head h2{grid-column:2;grid-row:1}
 .services .sec-head .tail,.about .sec-head .tail{grid-column:2;grid-row:2;margin-left:0;max-width:40em}
 .about-grid{display:grid;gap:2.6rem;align-items:start}
-.about-copy{max-width:40rem}
-.about-quote{
-  font-family:var(--serif);font-size:clamp(1.15rem,1.8vw,1.45rem);font-weight:400;
-  line-height:1.75;font-style:italic;
-}
-.about-quote .hl{color:var(--brass-soft);font-style:normal}
-.about-body{margin-top:1.5rem;font-size:.95rem;font-weight:300;color:rgba(245,240,230,.66);line-height:2}
-.about-body p+p{margin-top:1.15rem}
 .timeline{
   display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   border-top:1px solid rgba(245,240,230,.2);
@@ -741,6 +733,44 @@ footer{
         <div class="flow-node"><strong>企业 AI 应用</strong><span>RAG 问答 · Agent · 内部 Wiki</span></div>
       </div>
     </article>
+
+    <article class="proj-card reveal">
+      <div>
+        <div class="proj-label">Hotel AI · Knowledge Assistant</div>
+        <h3 class="proj-name">酒店 AI 知识助手</h3>
+        <p class="proj-desc">面向酒店的产品概念方案：把制度、SOP、服务信息沉淀成酒店专属知识库，分成员工内部问答与住客智能客服两个入口。回答关联来源，内容按角色与门店隔离；目前正在邀请酒店管理者参与需求共创。</p>
+        <div class="proj-tags">
+          <i>酒店知识库</i><i>RAG 问答</i><i>员工助手</i><i>住客客服</i><i>需求共创</i>
+        </div>
+        <a class="project-link" href="hotel-knowledge.html">查看产品方案 <span>→</span></a>
+      </div>
+      <div class="flow-panel" aria-hidden="true">
+        <div class="flow-node"><strong>酒店资料</strong><span>制度 · SOP · FAQ</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node accent"><strong>专属知识库</strong><span>分类 · 权限 · 溯源</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><strong>双入口服务</strong><span>员工问答 · 住客客服</span></div>
+      </div>
+    </article>
+
+    <article class="proj-card reveal">
+      <div>
+        <div class="proj-label">WeChat Mini Program · English Learning</div>
+        <h3 class="proj-name">英语幸运星</h3>
+        <p class="proj-desc">一款以「四维精读法」为核心的英语学习小程序：拍照识词、点词即查、跟读即评、句型分析，配合生词本与艾宾浩斯曲线复习，把精读过程串成可以坚持的学习闭环。</p>
+        <div class="proj-tags">
+          <i>微信小程序</i><i>四维精读</i><i>OCR 识词</i><i>发音测评</i><i>艾宾浩斯复习</i>
+        </div>
+        <a class="project-link" href="english-lucky-star.html">查看产品详情 <span>→</span></a>
+      </div>
+      <div class="flow-panel" aria-hidden="true">
+        <div class="flow-node"><strong>拍教材 · 传文档</strong><span>识别英文内容</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node accent"><strong>四维精读</strong><span>识词 · 查义 · 跟读 · 句型</span></div>
+        <div class="flow-arrow">↓</div>
+        <div class="flow-node"><strong>生词本</strong><span>艾宾浩斯曲线复习</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -750,13 +780,6 @@ footer{
     <h2>从业务走向技术的成长历程</h2>
   </div>
   <div class="about-grid">
-    <div class="about-copy reveal">
-      <p class="about-quote">如何把一套系统顺利实施落地，慢慢转向：<span class="hl">到底什么样的系统，才真正适合一家酒店</span>。</p>
-      <div class="about-body">
-        <p>长期扎根酒店信息化与 PMS 领域，从底层网络基础设施起步，扎进无数现场实施项目，看过前台、客房、预订、账务一线真实的班次流转。</p>
-        <p>再后来，开始做 PMS 产品设计与开发。这里记录的，是酒店数字化、PMS 产品、软件工程，以及 AI 落地业务时，那些实实在在卡壳、踩坑的地方。</p>
-      </div>
-    </div>
     <div class="timeline reveal">
       <div class="timeline-item">
         <div class="timeline-year">01</div>
