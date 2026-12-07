@@ -1,14 +1,15 @@
 <!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Felix — 酒店数字化、PMS、软件开发与 AI。现场笔记，以及正在做的项目。">
-<meta name="theme-color" content="#F5F0E6">
-<title>Felix — Hotel Digitalization · PMS · AI</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="Felix 的酒店数字化产品与项目实践，聚焦酒店 PMS、AI 知识库、自助入住、SaaS 架构与企业 AI 应用。" name="description"/>
+<meta content="#F5F0E6" name="theme-color"/>
+<title>Felix｜酒店数字化产品与项目实践</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&amp;family=Noto+Sans+SC:wght@300;400;500;700&amp;family=Noto+Serif+SC:wght@400;600;900&amp;display=swap" rel="stylesheet"/>
 <style>
 :root{
   --ink:#122B24;
@@ -538,345 +539,422 @@ footer{
   .visit-card{transform:none}
   .proj-card,.big-btn,.nav-cta,.note,.svc,.visit-card{transition:none}
 }
+
+/* ===== Information architecture refresh: content-first personal brand ===== */
+#nav{background:rgba(245,240,230,.94);backdrop-filter:blur(14px)}
+.nav-links{gap:clamp(1rem,2.2vw,2rem)}
+.nav-links a{font-size:.82rem;letter-spacing:.04em}
+.nav-cta{letter-spacing:.06em;padding:.68rem 1.05rem}
+.hero{min-height:590px;padding-top:8.4rem;padding-bottom:3.5rem;grid-template-columns:minmax(0,1fr) 270px;column-gap:clamp(2rem,7vw,7rem)}
+.hero h1{font-size:clamp(2.5rem,5.4vw,5.1rem);line-height:1.17;max-width:11em;letter-spacing:-.035em}
+.hero h1 .accent{font-style:normal;color:var(--green)}
+.hero-sub{max-width:39em;font-size:1.05rem;line-height:2}
+.hero-actions{display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap;margin-top:2rem}
+.hero-primary,.hero-secondary{display:inline-flex;align-items:center;gap:.8rem;text-decoration:none;font-size:.86rem;transition:all .25s ease}
+.hero-primary{background:var(--green);color:var(--cream);padding:.95rem 1.35rem;border-radius:3px}
+.hero-primary:hover{background:var(--brass);transform:translateY(-2px)}
+.hero-secondary{padding:.8rem 0;border-bottom:1px solid var(--line)}
+.hero-secondary:hover{color:var(--brass);border-color:var(--brass)}
+.hero-proof{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:2rem;color:var(--muted);font-size:.76rem;letter-spacing:.04em}
+.hero-proof i{width:3px;height:3px;border-radius:50%;background:var(--brass)}
+.visit-card{align-self:center;transform:none;box-shadow:0 18px 55px rgba(18,43,36,.09)}
+.visit-card:hover{transform:translateY(-3px)}
+.visit-bio{font-size:.82rem;color:var(--muted);margin:.7rem 0 1rem}
+.hero-meta{max-width:760px;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem}
+.marquee{margin:0}
+.notes{padding:clamp(3.5rem,7vw,6rem) max(var(--gutter),calc((100% - var(--page)) / 2));}
+.notes .sec-head{display:grid;grid-template-columns:1fr auto;align-items:end;gap:.5rem 2rem;margin-bottom:2rem}
+.notes .sec-index{grid-column:1/-1}
+.notes .sec-head h2{font-size:clamp(2rem,3.2vw,2.8rem)}
+.notes .sec-head .tail{grid-column:1;grid-row:3;margin:0;max-width:44em}
+.section-more{grid-column:2;grid-row:2/4;align-self:end;color:var(--green);font-size:.82rem;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:.4rem;white-space:nowrap}
+.section-more:hover{color:var(--brass);border-color:var(--brass)}
+.note{padding:1.45rem .5rem;grid-template-columns:5rem 7rem minmax(0,1fr) 2rem}
+.note h3{font-size:clamp(1.08rem,1.7vw,1.32rem)}
+.services{padding-top:clamp(3.5rem,6vw,5rem);padding-bottom:clamp(3.5rem,6vw,5rem)}
+.services .sec-head{margin-bottom:2.2rem}
+.services .sec-head h2{font-size:clamp(2rem,3.2vw,2.8rem)}
+.svc{padding:1.5rem 1.3rem 1.35rem}
+.svc h3{font-size:1.25rem}
+.project{padding:clamp(3.5rem,6vw,5.5rem) max(var(--gutter),calc((100% - var(--page)) / 2))}
+.project .sec-head{display:block;margin-bottom:2.2rem}
+.project .sec-index{display:block;margin-bottom:.55rem}
+.project .sec-head h2{font-size:clamp(2rem,3.2vw,2.8rem)}
+.project .sec-head .tail{margin:.6rem 0 0;max-width:48em}
+.project-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.proj-card{grid-template-columns:1fr;gap:1.2rem;padding:clamp(1.35rem,2.4vw,2rem);min-height:100%}
+.proj-card:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);padding:var(--card-pad)}
+.proj-card:first-child .proj-name{font-size:clamp(2rem,3.5vw,3rem)}
+.proj-card:not(:first-child) .flow-panel{display:none}
+.proj-card:not(:first-child) .proj-name{font-size:clamp(1.35rem,2vw,1.8rem)}
+.proj-card:not(:first-child) .proj-desc{font-size:.88rem;line-height:1.8}
+.proj-card:not(:first-child) .proj-tags{margin-top:.7rem}
+.process{padding:clamp(3rem,5vw,4.5rem) max(var(--gutter),calc((100% - var(--page)) / 2));background:var(--paper)}
+.process .sec-head{margin-bottom:2rem}
+.process .sec-head h2{font-size:clamp(1.8rem,2.8vw,2.4rem)}
+.steps{gap:1.5rem}
+.step{padding-top:1.8rem}
+.about{padding-top:clamp(3.5rem,6vw,5rem);padding-bottom:clamp(3.5rem,6vw,5rem)}
+.about .sec-head{margin-bottom:2rem}
+.about .sec-head h2{font-size:clamp(2rem,3vw,2.6rem)}
+.contact{padding-top:clamp(3.5rem,6vw,5rem);padding-bottom:clamp(3.5rem,6vw,5rem)}
+.contact h3{font-size:clamp(1.8rem,3vw,2.5rem);line-height:1.4}
+@media(max-width:980px){
+ .hero{min-height:0;grid-template-columns:1fr 240px;grid-template-areas:"main card" "foot foot";column-gap:2rem}
+ .hero h1{font-size:clamp(2.4rem,5vw,4rem)}
+ .proj-card:first-child{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ .hero{padding-top:6.5rem;grid-template-columns:1fr;grid-template-areas:"main" "card" "foot"}
+ .hero h1{font-size:clamp(2.25rem,10vw,3.3rem);line-height:1.25}
+ .hero-sub{font-size:.96rem}
+ .hero-actions{gap:.8rem}
+ .hero-proof{gap:.55rem;font-size:.7rem}
+ .visit-card{justify-self:start;margin:1.2rem 0 .2rem}
+ .hero-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .notes .sec-head{display:block}
+ .notes .sec-head .tail{margin:.6rem 0 0}
+ .section-more{display:inline-block;margin-top:1rem}
+ .note{grid-template-columns:4rem minmax(0,1fr);gap:.4rem .8rem}
+ .note .cat{grid-column:2}
+ .note > div{grid-column:1/-1}
+ .project-list{grid-template-columns:1fr}
+ .proj-card:first-child{grid-column:auto;grid-template-columns:1fr}
+ .proj-card:not(:first-child) .flow-panel{display:grid}
+ .steps{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){.steps{grid-template-columns:1fr}.hero-proof{line-height:1.8}.hero-proof i{display:none}}
+
 </style>
-</head>
+<style>
+/* Product-first information architecture */
+.products{background:var(--cream);padding:clamp(4rem,7vw,6rem) max(var(--gutter),calc((100% - var(--page)) / 2))}
+.products .sec-head{display:block;margin-bottom:2.2rem}
+.products .sec-index{display:block;margin-bottom:.55rem}
+.products .sec-head h2{font-size:clamp(2rem,3.2vw,2.8rem)}
+.products .sec-head .tail{margin:.6rem 0 0;max-width:48em}
+.products .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.products .proj-card{grid-template-columns:1fr;gap:1.2rem;padding:clamp(1.35rem,2.4vw,2rem);min-height:100%}
+.products .proj-card:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);padding:var(--card-pad)}
+.products .proj-card:first-child .proj-name{font-size:clamp(2rem,3.5vw,3rem)}
+.products .proj-card:not(:first-child) .flow-panel{display:none}
+.products .proj-card:not(:first-child) .proj-name{font-size:clamp(1.35rem,2vw,1.8rem)}
+.products .proj-card:not(:first-child) .proj-desc{font-size:.88rem;line-height:1.8}
+.project-cases{background:var(--paper);padding:clamp(4rem,7vw,6rem) max(var(--gutter),calc((100% - var(--page)) / 2))}
+.project-cases .sec-head{display:block;margin-bottom:2.2rem}
+.project-cases .sec-index{display:block;margin-bottom:.55rem}
+.project-cases .sec-head h2{font-size:clamp(2rem,3.2vw,2.8rem)}
+.project-cases .sec-head .tail{margin:.6rem 0 0;max-width:48em}
+.project-cases .project-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.project-cases .proj-card:first-child{grid-column:1/-1;grid-template-columns:minmax(0,1.15fr) minmax(230px,.85fr);padding:var(--card-pad)}
+.project-cases .proj-card:not(:first-child) .flow-panel{display:none}
+@media(max-width:760px){.products .project-list,.project-cases .project-list{grid-template-columns:1fr}.products .proj-card:first-child,.project-cases .proj-card:first-child{grid-column:auto;grid-template-columns:1fr}.products .proj-card:not(:first-child) .flow-panel,.project-cases .proj-card:not(:first-child) .flow-panel{display:grid}}
+</style></head>
 <body>
-
 <nav id="nav">
-  <a class="brand" href="#top">FELIX<em>·</em>NOTES</a>
-  <ul class="nav-links">
-    <li><a href="#focus">方向</a></li>
-    <li><a href="#process">方法</a></li>
-    <li><a href="#articles">笔记</a></li>
-    <li><a href="#project">项目</a></li>
-    <li><a href="#about">关于</a></li>
-    <li><a href="#contact">合作</a></li>
-  </ul>
-  <a class="nav-cta" href="#articles">READ NOTES</a>
-  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">MENU</button>
-  <div class="mobile-menu" id="mobileMenu">
-    <a href="#focus">方向</a>
-    <a href="#process">方法</a>
-    <a href="#articles">笔记</a>
-    <a href="#project">项目</a>
-    <a href="#about">关于</a>
-    <a href="#contact">合作</a>
-  </div>
+<a class="brand" href="#top">FELIX<em>·</em>WORKS</a>
+<ul class="nav-links"><li><a href="#products">产品</a></li><li><a href="#projects">项目</a></li><li><a href="#focus">专业能力</a></li><li><a href="#about">关于我</a></li><li><a href="#contact">联系合作</a></li></ul>
+<a class="nav-cta" href="#products">查看产品 <span>↗</span></a>
+<button aria-controls="mobileMenu" aria-expanded="false" class="menu-btn" id="menuBtn" type="button">MENU</button>
+<div class="mobile-menu" id="mobileMenu"><a href="#products">产品</a><a href="#projects">项目</a><a href="#focus">专业能力</a><a href="#about">关于我</a><a href="#contact">联系合作</a></div>
 </nav>
-
 <header class="hero" id="top">
-  <div class="hero-main">
-    <p class="hero-kicker reveal">Hotel · Digitalization · PMS · AI</p>
-    <h2 class="reveal"><span class="accent">AI时代酒店信息化的演进过程</span></h2>
-    <p class="hero-sub reveal">从酒店一线到 PMS 实施，再到产品设计和软件开发。现在关心的是：AI 怎样真正走进酒店业务，而不是停在一场演示里。</p>
-  </div>
-  <aside class="visit-card reveal" aria-label="个人名片">
-    <div class="visit-top">
-      <span class="visit-mark">F</span>
-      <span class="visit-kicker">Card</span>
-    </div>
-    <p class="visit-name">Felix</p>
-    <p class="visit-real">肖锋</p>
-    <p class="visit-role">酒店数字化 · PMS · AI</p>
-    <div class="visit-rule"></div>
-    <a class="visit-mail" href="mailto:157851911@qq.com">157851911@qq.com</a>
-    <a class="visit-more" href="#contact">接受新项目合作 <span>→</span></a>
-  </aside>
-  <div class="hero-foot">
-    <div class="hero-meta reveal">
-      <div><div class="num">01</div><div class="lab">Hotel Business</div></div>
-      <div><div class="num">02</div><div class="lab">PMS Product</div></div>
-      <div><div class="num">03</div><div class="lab">AI Agent</div></div>
-      <div><div class="num">04</div><div class="lab">Field Notes</div></div>
-    </div>
-  </div>
+<div class="hero-main">
+<p class="hero-kicker reveal">HOTEL DIGITALIZATION · PMS · AI PRACTICE</p>
+<h1 class="reveal">酒店数字化与 <span class="accent">AI 实践</span></h1>
+<p class="hero-sub reveal">从酒店一线、PMS 实施到产品设计与软件开发，持续记录酒店业务数字化的真实问题，探索 AI 如何真正进入酒店运营与管理。</p>
+<div class="hero-actions reveal">
+<a class="hero-primary" href="#products">查看核心产品 <span>↗</span></a>
+<a class="hero-secondary" href="#projects">了解代表项目 <span>→</span></a>
+</div>
+<div class="hero-proof reveal"><span>酒店行业经验</span><i></i><span>PMS 产品建设</span><i></i><span>AI 产品探索</span></div>
+</div>
+<aside aria-label="个人名片" class="visit-card reveal">
+<div class="visit-top">
+<span class="visit-mark">F</span>
+<span class="visit-kicker">ABOUT FELIX</span>
+</div>
+<p class="visit-name">Felix</p>
+<p class="visit-real">肖锋</p>
+<p class="visit-role">酒店数字化 · PMS · AI</p>
+<div class="visit-rule"></div>
+<p class="visit-bio">关注业务、产品与技术如何真正落地。</p>
+<a class="visit-mail" href="mailto:157851911@qq.com">157851911@qq.com</a>
+<a class="visit-more" href="#about">了解我的经历 <span>→</span></a>
+</aside>
+<div class="hero-foot">
+<div class="hero-meta reveal">
+<div><div class="num">01</div><div class="lab">Hotel Business</div></div>
+<div><div class="num">02</div><div class="lab">PMS Products</div></div>
+<div><div class="num">03</div><div class="lab">Digital Projects</div></div>
+<div><div class="num">04</div><div class="lab">AI Exploration</div></div>
+</div>
+</div>
 </header>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-window">
-  <div class="marquee-track">
-    <span>PMS 系统实施</span><span>酒店数字化</span><span>产品设计</span><span>AI Agent</span><span>卡券中台</span><span>企业知识库</span><span>真实场景</span>
-    <span>PMS 系统实施</span><span>酒店数字化</span><span>产品设计</span><span>AI Agent</span><span>卡券中台</span><span>企业知识库</span><span>真实场景</span>
-  </div>
-  </div>
+<div aria-hidden="true" class="marquee">
+<div class="marquee-window">
+<div class="marquee-track">
+<span>PMS 系统实施</span><span>酒店数字化</span><span>产品设计</span><span>AI Agent</span><span>卡券中台</span><span>企业知识库</span><span>真实场景</span>
+<span>PMS 系统实施</span><span>酒店数字化</span><span>产品设计</span><span>AI Agent</span><span>卡券中台</span><span>企业知识库</span><span>真实场景</span>
 </div>
-
-<section class="services" id="focus">
-  <div class="sec-head reveal">
-    <div class="sec-index">01 / FOCUS</div>
-    <h2>我正在关注的三件事</h2>
-    <p class="tail">技术只是手段。真正要看的，是手段导向的结果。</p>
-  </div>
-  <div class="svc-grid">
-    <article class="svc reveal">
-      <span class="idx">01</span>
-      <h3>酒店数字化</h3>
-      <p>从入住到离店，哪些环节该交给系统，哪些必须留在人手里。先在前台站清楚，再谈工具。</p>
-      <div class="tags"><i>业务场景</i><i>信息化</i><i>系统实施</i></div>
-    </article>
-    <article class="svc reveal">
-      <span class="idx">02</span>
-      <h3>PMS</h3>
-      <p>产品、架构、前台与账务。难的通常不是功能清单，而是夜班、例外和系统之间到底怎么说话。</p>
-      <div class="tags"><i>产品设计</i><i>架构</i><i>前台业务</i></div>
-    </article>
-    <article class="svc reveal">
-      <span class="idx">03</span>
-      <h3>AI</h3>
-      <p>RAG、Agent、MCP。演示能跑不算完成。它得走进审批、夜审，以及前台那几分钟。</p>
-      <div class="tags"><i>RAG</i><i>Agent</i><i>MCP</i></div>
-    </article>
-  </div>
+</div>
+</div>
+<section class="products" id="products">
+<div class="sec-head reveal">
+<div class="sec-index">01 / PRODUCTS</div>
+<h2>核心产品</h2>
+<p class="tail">围绕酒店数字化与 AI 场景，展示正在建设、探索或运营的产品。先看酒店行业核心产品，再看其他产品实践。</p>
+</div>
+<div class="project-list">
+<article class="proj-card reveal">
+<div>
+<div class="proj-label">CORE PRODUCT · HOTEL PMS</div>
+<h3 class="proj-name">PMS</h3>
+<p class="proj-desc">面向酒店业务的新一代 PMS。从传统酒店管理系统出发，探索 SaaS、开放 API、数据服务、AI Agent 与酒店业务系统之间的结合。</p>
+<div class="proj-tags">
+<i>Hotel PMS</i><i>SaaS</i><i>AI Agent</i><i>MCP</i>
+</div>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>Hotel Ops</strong><span>前台 · 客房 · 预订</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>PMS Core</strong><span>SaaS · API · Data</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>AI Agent</strong><span>RAG · MCP · Workflow</span></div>
+</div>
+</article><article class="proj-card reveal">
+<div>
+<div class="proj-label">HOTEL AI PRODUCT · CO-CREATION</div>
+<h3 class="proj-name">酒店 AI 知识助手</h3>
+<p class="proj-desc">面向酒店的产品概念方案：把制度、SOP、服务信息沉淀成酒店专属知识库，分成员工内部问答与住客智能客服两个入口。回答关联来源，内容按角色与门店隔离；目前正在邀请酒店管理者参与需求共创。</p>
+<div class="proj-tags">
+<i>酒店知识库</i><i>RAG 问答</i><i>员工助手</i><i>住客客服</i><i>需求共创</i>
+</div>
+<a class="project-link" href="hotel-knowledge.html">查看产品方案 <span>→</span></a>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>酒店资料</strong><span>制度 · SOP · FAQ</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>专属知识库</strong><span>分类 · 权限 · 溯源</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>双入口服务</strong><span>员工问答 · 住客客服</span></div>
+</div>
+</article><article class="proj-card reveal">
+<div>
+<div class="proj-label">ENTERPRISE AI PRODUCT</div>
+<h3 class="proj-name">企业知识库与内部 AI</h3>
+<p class="proj-desc">为企业做<b>知识库私有化部署</b>：把制度、合同、产品手册、工单记录收成可检索的库，再变成能按依据回答的助手和可自维护的内部 Wiki。部署进内网之后，真正要盯的是解析与分块、检索命中、权限边界，以及它和现有系统该接到哪一层。</p>
+<div class="proj-tags">
+<i>RAG</i><i>企业知识库</i><i>私有化部署</i><i>文档解析</i><i>Embedding</i><i>MCP</i><i>Docker</i><i>企业 AI</i>
+</div>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>企业文档</strong><span>制度 · 合同 · 手册 · 工单</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>解析 · 分块 · 向量化</strong><span>内网自建 · 数据不出企业</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>企业 AI 应用</strong><span>RAG 问答 · Agent · 内部 Wiki</span></div>
+</div>
+</article><article class="proj-card reveal">
+<div>
+<div class="proj-label">HOTEL DIGITAL PRODUCT</div>
+<h3 class="proj-name">LUCKY卡券管理系统</h3>
+<p class="proj-desc">把房券、早餐券、房型升级券、代金券，从发券、客人自助领券、前台核销到财务对账串成一条链。管理后台、核销 App、客人领券 H5 共用同一套数据。</p>
+<div class="proj-tags">
+<i>卡券中台</i><i>NFC 核销</i><i>H5 领券</i><i>报表对账</i>
+</div>
+<a class="project-link" href="/admin/" rel="noopener" target="_blank">进入系统 <span>→</span></a>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>管理后台</strong><span>发券 · 模板 · Excel 导入</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>客人领券 H5</strong><span>房号 + 手机后 4 位</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>核销 App · 好运来</strong><span>扫码 · NFC 刷卡 · 对账</span></div>
+</div>
+</article><article class="proj-card reveal">
+<div>
+<div class="proj-label">AI PERSONAL TOOL</div>
+<h3 class="proj-name">个人优势探索档案</h3>
+<p class="proj-desc">一个可以直接打开就用的 AI 工具：通过结构化访谈（STAR-F）从真实经历中挖掘有证据的个人优势，生成诊断报告、副业方向评分与 7 天 / 30 天验证计划。页面无后端，自带模型 Key，访谈与报告数据只存在本机浏览器里。</p>
+<div class="proj-tags">
+<i>AI 工具</i><i>结构化访谈</i><i>优势诊断</i><i>副业验证</i><i>数据本地化</i>
+</div>
+<a class="project-link" href="spark.html">打开工具 <span>→</span></a>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>引导 · 访谈</strong><span>STAR-F 挖掘真实经历</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>证据沉淀</strong><span>优势画像 · 能力证据表</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>报告 · 行动</strong><span>方向评分 · 30 天验证计划</span></div>
+</div>
+</article><article class="proj-card reveal">
+<div>
+<div class="proj-label">PERSONAL LEARNING PRODUCT</div>
+<h3 class="proj-name">英语幸运星</h3>
+<p class="proj-desc">一款以「四维精读法」为核心的英语学习小程序：拍照识词、点词即查、跟读即评、句型分析，配合生词本与艾宾浩斯曲线复习，把精读过程串成可以坚持的学习闭环。</p>
+<div class="proj-tags">
+<i>微信小程序</i><i>四维精读</i><i>OCR 识词</i><i>发音测评</i><i>艾宾浩斯复习</i>
+</div>
+<a class="project-link" href="english-lucky-star.html">查看产品详情 <span>→</span></a>
+</div>
+<div aria-hidden="true" class="flow-panel">
+<div class="flow-node"><strong>拍教材 · 传文档</strong><span>识别英文内容</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node accent"><strong>四维精读</strong><span>识词 · 查义 · 跟读 · 句型</span></div>
+<div class="flow-arrow">↓</div>
+<div class="flow-node"><strong>生词本</strong><span>艾宾浩斯曲线复习</span></div>
+</div>
+</article></div>
+</section><section class="project project-cases" id="projects"><div class="sec-head reveal"><div class="sec-index">02 / SELECTED PROJECTS</div><h2>代表项目</h2><p class="tail">从酒店业务现场到系统架构与终端体验，呈现具体问题、设计思路和落地实践。项目展示以实际参与内容为准，不用空泛的成果数字包装。</p></div><div class="project-list"><article class="proj-card reveal"><div><div class="proj-label">HMS 3.0 · WEB ARCHITECTURE</div><h3 class="proj-name">HMS 3.0 酒店管理系统前端架构</h3><p class="proj-desc">围绕 Flutter Web 多品牌、多酒店部署场景，梳理前端静态资源托管、COS + CDN、版本更新与多服务器部署方式，推动部署从逐台配置走向统一发布。</p><div class="proj-tags"><i>Flutter Web</i><i>COS + CDN</i><i>Nginx</i><i>多租户部署</i></div></div><div aria-hidden="true" class="flow-panel"><div class="flow-node"><strong>业务场景</strong><span>酒店实际需求与约束</span></div><div class="flow-arrow">↓</div><div class="flow-node accent"><strong>方案设计</strong><span>流程 · 架构 · 交互</span></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>实施验证</strong><span>测试 · 迭代 · 优化</span></div></div></article><article class="proj-card reveal"><div><div class="proj-label">HOTEL SELF-SERVICE · UX</div><h3 class="proj-name">酒店自助入住体验设计</h3><p class="proj-desc">围绕酒店自助入住流程，规划平板自助终端与手机端两种使用入口，梳理证件登记、房型选择、入住确认与支付等关键环节，重点验证不同设备尺寸下的操作连续性。</p><div class="proj-tags"><i>平板终端</i><i>手机 H5</i><i>入住流程</i><i>交互原型</i></div></div><div aria-hidden="true" class="flow-panel"><div class="flow-node"><strong>业务场景</strong><span>酒店实际需求与约束</span></div><div class="flow-arrow">↓</div><div class="flow-node accent"><strong>方案设计</strong><span>流程 · 架构 · 交互</span></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>实施验证</strong><span>测试 · 迭代 · 优化</span></div></div></article><article class="proj-card reveal"><div><div class="proj-label">PMS PERFORMANCE · CAPACITY</div><h3 class="proj-name">PMS 服务性能与容量评估</h3><p class="proj-desc">针对 Spring Boot 业务服务、独立数据库与 Redis、WebSocket 长连接等架构，设计基于 k6 的业务接口压测方案，评估单组服务器承载能力与关键监控指标。</p><div class="proj-tags"><i>k6 压测</i><i>Spring Boot</i><i>WebSocket</i><i>容量评估</i></div></div><div aria-hidden="true" class="flow-panel"><div class="flow-node"><strong>业务场景</strong><span>酒店实际需求与约束</span></div><div class="flow-arrow">↓</div><div class="flow-node accent"><strong>方案设计</strong><span>流程 · 架构 · 交互</span></div><div class="flow-arrow">↓</div><div class="flow-node"><strong>实施验证</strong><span>测试 · 迭代 · 优化</span></div></div></article></div></section><section class="services" id="focus">
+<div class="sec-head reveal">
+<div class="sec-index">03 / EXPERTISE</div>
+<h2>我的专业领域</h2>
+<p class="tail">围绕酒店真实业务，连接行业经验、产品能力与 AI 技术。</p>
+</div>
+<div class="svc-grid">
+<article class="svc reveal">
+<span class="idx">01</span>
+<h3>酒店数字化</h3>
+<p>从入住到离店，哪些环节该交给系统，哪些必须留在人手里。先在前台站清楚，再谈工具。</p>
+<div class="tags"><i>业务场景</i><i>信息化</i><i>系统实施</i></div>
+</article>
+<article class="svc reveal">
+<span class="idx">02</span>
+<h3>PMS</h3>
+<p>产品、架构、前台与账务。难的通常不是功能清单，而是夜班、例外和系统之间到底怎么说话。</p>
+<div class="tags"><i>产品设计</i><i>架构</i><i>前台业务</i></div>
+</article>
+<article class="svc reveal">
+<span class="idx">03</span>
+<h3>AI</h3>
+<p>RAG、Agent、MCP。演示能跑不算完成。它得走进审批、夜审，以及前台那几分钟。</p>
+<div class="tags"><i>RAG</i><i>Agent</i><i>MCP</i></div>
+</article>
+</div>
 </section>
-
 <section class="process" id="process">
-  <div class="sec-head reveal">
-    <div class="sec-index">02 / METHOD</div>
-    <h2>一套务实的推进方法</h2>
-    <p class="tail">没有万能方案。现场里只留下能执行的路径。</p>
-  </div>
-  <div class="steps">
-    <div class="step reveal">
-      <span class="n">STEP 01</span>
-      <h3>现场调研</h3>
-      <p>到前台站一天，比看十份需求文档更有用。真实节奏里的问题才值得被解决。</p>
-    </div>
-    <div class="step reveal">
-      <span class="n">STEP 02</span>
-      <h3>业务建模</h3>
-      <p>把经验翻译成流程与规则，找到业务和系统之间真正的接缝。</p>
-    </div>
-    <div class="step reveal">
-      <span class="n">STEP 03</span>
-      <h3>系统实施</h3>
-      <p>小步切换，新旧并行。用当天的订单和账，验证这一步到底通不通。</p>
-    </div>
-    <div class="step reveal">
-      <span class="n">STEP 04</span>
-      <h3>运营复盘</h3>
-      <p>上线之后的日志最有价值。系统要跟着酒店的班次一起改，而不是交付完就结束。</p>
-    </div>
-  </div>
-</section>
-
-<section class="notes" id="articles">
-  <div class="sec-head reveal">
-    <div class="sec-index">03 / NOTES</div>
-    <h2>实践笔记</h2>
-    <p class="tail">现场里记下的问题和还没有答案的部分。点开即可阅读，原文首发在公众号。</p>
-  </div>
-  <div class="note-list" id="articleList">
-    <noscript>
-      <p class="note-empty">请开启 JavaScript 后阅读笔记，或直接前往公众号。</p>
-    </noscript>
-  </div>
-</section>
-
-<section class="project" id="project">
-  <div class="sec-head reveal">
-    <div class="sec-index">04 / PROJECT</div>
-    <h2>正在做的事情</h2>
-    <p class="tail">从 PMS 到卡券中台，再到企业知识库。都是能对上真实流程的系统。</p>
-  </div>
-  <div class="project-list">
-    <article class="proj-card reveal">
-      <div>
-        <div class="proj-label">Hotel Management Platform</div>
-        <h3 class="proj-name">PMS</h3>
-        <p class="proj-desc">面向酒店业务的新一代 PMS。从传统酒店管理系统出发，探索 SaaS、开放 API、数据服务、AI Agent 与酒店业务系统之间的结合。</p>
-        <div class="proj-tags">
-          <i>Hotel PMS</i><i>SaaS</i><i>AI Agent</i><i>MCP</i>
-        </div>
-      </div>
-      <div class="flow-panel" aria-hidden="true">
-        <div class="flow-node"><strong>Hotel Ops</strong><span>前台 · 客房 · 预订</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node accent"><strong>PMS Core</strong><span>SaaS · API · Data</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node"><strong>AI Agent</strong><span>RAG · MCP · Workflow</span></div>
-      </div>
-    </article>
-
-    <article class="proj-card reveal">
-      <div>
-        <div class="proj-label">Hotel Coupon Platform</div>
-        <h3 class="proj-name">好运来卡券管理系统</h3>
-        <p class="proj-desc">把房券、早餐券、房型升级券、代金券，从发券、客人自助领券、前台核销到财务对账串成一条链。管理后台、核销 App、客人领券 H5 共用同一套数据。</p>
-        <div class="proj-tags">
-          <i>卡券中台</i><i>NFC 核销</i><i>H5 领券</i><i>报表对账</i>
-        </div>
-        <a class="project-link" href="/admin/" target="_blank" rel="noopener">进入系统 <span>→</span></a>
-      </div>
-      <div class="flow-panel" aria-hidden="true">
-        <div class="flow-node"><strong>管理后台</strong><span>发券 · 模板 · Excel 导入</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node accent"><strong>客人领券 H5</strong><span>房号 + 手机后 4 位</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node"><strong>核销 App · 好运来</strong><span>扫码 · NFC 刷卡 · 对账</span></div>
-      </div>
-    </article>
-
-    <article class="proj-card reveal">
-      <div>
-        <div class="proj-label">Enterprise AI · Knowledge Base</div>
-        <h3 class="proj-name">企业知识库与内部 AI</h3>
-        <p class="proj-desc">为企业做<b>知识库私有化部署</b>：把制度、合同、产品手册、工单记录收成可检索的库，再变成能按依据回答的助手和可自维护的内部 Wiki。部署进内网之后，真正要盯的是解析与分块、检索命中、权限边界，以及它和现有系统该接到哪一层。</p>
-        <div class="proj-tags">
-          <i>RAG</i><i>企业知识库</i><i>私有化部署</i><i>文档解析</i><i>Embedding</i><i>MCP</i><i>Docker</i><i>企业 AI</i>
-        </div>
-      </div>
-      <div class="flow-panel" aria-hidden="true">
-        <div class="flow-node"><strong>企业文档</strong><span>制度 · 合同 · 手册 · 工单</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node accent"><strong>解析 · 分块 · 向量化</strong><span>内网自建 · 数据不出企业</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node"><strong>企业 AI 应用</strong><span>RAG 问答 · Agent · 内部 Wiki</span></div>
-      </div>
-    </article>
-
-    <article class="proj-card reveal">
-      <div>
-        <div class="proj-label">Hotel AI · Knowledge Assistant</div>
-        <h3 class="proj-name">酒店 AI 知识助手</h3>
-        <p class="proj-desc">面向酒店的产品概念方案：把制度、SOP、服务信息沉淀成酒店专属知识库，分成员工内部问答与住客智能客服两个入口。回答关联来源，内容按角色与门店隔离；目前正在邀请酒店管理者参与需求共创。</p>
-        <div class="proj-tags">
-          <i>酒店知识库</i><i>RAG 问答</i><i>员工助手</i><i>住客客服</i><i>需求共创</i>
-        </div>
-        <a class="project-link" href="hotel-knowledge.html">查看产品方案 <span>→</span></a>
-      </div>
-      <div class="flow-panel" aria-hidden="true">
-        <div class="flow-node"><strong>酒店资料</strong><span>制度 · SOP · FAQ</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node accent"><strong>专属知识库</strong><span>分类 · 权限 · 溯源</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node"><strong>双入口服务</strong><span>员工问答 · 住客客服</span></div>
-      </div>
-    </article>
-
-    <article class="proj-card reveal">
-      <div>
-        <div class="proj-label">WeChat Mini Program · English Learning</div>
-        <h3 class="proj-name">英语幸运星</h3>
-        <p class="proj-desc">一款以「四维精读法」为核心的英语学习小程序：拍照识词、点词即查、跟读即评、句型分析，配合生词本与艾宾浩斯曲线复习，把精读过程串成可以坚持的学习闭环。</p>
-        <div class="proj-tags">
-          <i>微信小程序</i><i>四维精读</i><i>OCR 识词</i><i>发音测评</i><i>艾宾浩斯复习</i>
-        </div>
-        <a class="project-link" href="english-lucky-star.html">查看产品详情 <span>→</span></a>
-      </div>
-      <div class="flow-panel" aria-hidden="true">
-        <div class="flow-node"><strong>拍教材 · 传文档</strong><span>识别英文内容</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node accent"><strong>四维精读</strong><span>识词 · 查义 · 跟读 · 句型</span></div>
-        <div class="flow-arrow">↓</div>
-        <div class="flow-node"><strong>生词本</strong><span>艾宾浩斯曲线复习</span></div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="about" id="about">
-  <div class="sec-head reveal">
-    <div class="sec-index">05 / ABOUT</div>
-    <h2>从业务走向技术的成长历程</h2>
-  </div>
-  <div class="about-grid">
-    <div class="timeline reveal">
-      <div class="timeline-item">
-        <div class="timeline-year">01</div>
-        <div class="timeline-title">酒店 IT</div>
-        <p class="timeline-description">网络、基础设施和酒店信息化。</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">02</div>
-        <div class="timeline-title">PMS 实施</div>
-        <p class="timeline-description">酒店 PMS 实施、项目交付和业务梳理。</p>
-      </div>
-      <div class="timeline-item">
-        <div class="timeline-year">03</div>
-        <div class="timeline-title">产品与开发</div>
-        <p class="timeline-description">PMS 产品设计、架构和软件开发。</p>
-      </div>
-      <div class="timeline-item now">
-        <div class="timeline-year">NOW</div>
-        <div class="timeline-title">PMS × AI</div>
-        <p class="timeline-description">探索 AI 与酒店业务系统的结合。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="reveal">
-    <div class="sec-index">06 / COLLAB</div>
-    <h3>接受新项目合作。<br><span class="accent">写下来，就会发到我的邮箱。</span></h3>
-    <form class="collab-form" id="collabForm">
-      <label class="hp">不要填写<input name="_honey" tabindex="-1" autocomplete="off"></label>
-      <label>
-        <span>Name</span>
-        <input name="name" required maxlength="40" autocomplete="name" placeholder="怎么称呼你">
-      </label>
-      <label>
-        <span>Contact</span>
-        <input name="contact" required maxlength="80" placeholder="邮箱或微信">
-      </label>
-      <label>
-        <span>Project</span>
-        <textarea name="message" required maxlength="2000" placeholder="酒店、系统，或你现在卡在哪"></textarea>
-      </label>
-      <button class="big-btn form-send" type="submit">发到我的邮箱 <span>→</span></button>
-      <p class="collab-note" id="collabNote" role="status"></p>
-    </form>
-  </div>
-  <div class="contact-side reveal">
-    <div class="contact-qr">
-      <img src="公众号二维码.jpg" alt="公众号二维码">
-      <div>
-        <div class="k">WeChat</div>
-        <div class="v">扫码关注</div>
-        <p>文章首发在公众号。合作请用左边的表单。</p>
-      </div>
-    </div>
-    <a class="contact-item" href="mailto:157851911@qq.com"><span class="k">Email</span><span class="v">157851911@qq.com</span></a>
-    <a class="contact-item" href="#project"><span class="k">Projects</span><span class="v">PMS · 卡券 · 知识库</span></a>
-    <div class="contact-item"><span class="k">Status</span><span class="v">接受新项目合作</span></div>
-  </div>
-</section>
-
-<footer>
-  <div class="footer-ghost">FELIX</div>
-  <div class="footer-row">
-    <div>© 2026 Felix</div>
-    <div>
-      <a href="#focus">方向</a> ·
-      <a href="#articles">笔记</a> ·
-      <a href="#project">项目</a> ·
-      <a href="#about">关于</a> ·
-      <a href="#contact">合作</a> ·
-      <a href="#top">回到顶部</a>
-    </div>
-  </div>
-  <div class="footer-beian">
-    <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">京ICP备2026071282号-1</a>
-  </div>
-</footer>
-
-<div class="article-modal" id="articleModal" hidden>
-  <div class="article-modal-backdrop" data-close-modal></div>
-  <div class="article-modal-panel" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle">
-    <div class="article-modal-header">
-      <div>
-        <div class="article-modal-kicker" id="articleModalMeta"></div>
-        <h2 id="articleModalTitle"></h2>
-      </div>
-      <div class="article-modal-actions">
-        <a class="article-modal-wechat" id="articleModalWechat" href="https://mp.weixin.qq.com/" target="_blank" rel="noopener">公众号原文</a>
-        <button class="article-modal-close" type="button" data-close-modal aria-label="关闭">×</button>
-      </div>
-    </div>
-    <div class="article-modal-body" id="articleModalBody"></div>
-  </div>
+<div class="sec-head reveal">
+<div class="sec-index">04 / APPROACH</div>
+<h2>从业务问题到系统落地</h2>
+<p class="tail">把现场问题转化为流程、产品与可持续迭代的系统。</p>
 </div>
-
+<div class="steps">
+<div class="step reveal">
+<span class="n">STEP 01</span>
+<h3>现场调研</h3>
+<p>到前台站一天，比看十份需求文档更有用。真实节奏里的问题才值得被解决。</p>
+</div>
+<div class="step reveal">
+<span class="n">STEP 02</span>
+<h3>业务建模</h3>
+<p>把经验翻译成流程与规则，找到业务和系统之间真正的接缝。</p>
+</div>
+<div class="step reveal">
+<span class="n">STEP 03</span>
+<h3>系统实施</h3>
+<p>小步切换，新旧并行。用当天的订单和账，验证这一步到底通不通。</p>
+</div>
+<div class="step reveal">
+<span class="n">STEP 04</span>
+<h3>运营复盘</h3>
+<p>上线之后的日志最有价值。系统要跟着酒店的班次一起改，而不是交付完就结束。</p>
+</div>
+</div>
+</section>
+<section class="about" id="about">
+<div class="sec-head reveal">
+<div class="sec-index">05 / ABOUT</div>
+<h2>从酒店一线走向产品与技术</h2>
+</div>
+<div class="about-grid">
+<div class="timeline reveal">
+<div class="timeline-item">
+<div class="timeline-year">01</div>
+<div class="timeline-title">酒店 IT</div>
+<p class="timeline-description">网络、基础设施和酒店信息化。</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">02</div>
+<div class="timeline-title">PMS 实施</div>
+<p class="timeline-description">酒店 PMS 实施、项目交付和业务梳理。</p>
+</div>
+<div class="timeline-item">
+<div class="timeline-year">03</div>
+<div class="timeline-title">产品与开发</div>
+<p class="timeline-description">PMS 产品设计、架构和软件开发。</p>
+</div>
+<div class="timeline-item now">
+<div class="timeline-year">NOW</div>
+<div class="timeline-title">PMS × AI</div>
+<p class="timeline-description">探索 AI 与酒店业务系统的结合。</p>
+</div>
+</div>
+</div>
+</section>
+<section class="contact" id="contact">
+<div class="reveal">
+<div class="sec-index">06 / COLLAB</div>
+<h3>接受新项目合作。<br/><span class="accent">写下来，就会发到我的邮箱。</span></h3>
+<form class="collab-form" id="collabForm">
+<label class="hp">不要填写<input autocomplete="off" name="_honey" tabindex="-1"/></label>
+<label>
+<span>Name</span>
+<input autocomplete="name" maxlength="40" name="name" placeholder="怎么称呼你" required=""/>
+</label>
+<label>
+<span>Contact</span>
+<input maxlength="80" name="contact" placeholder="邮箱或微信" required=""/>
+</label>
+<label>
+<span>Project</span>
+<textarea maxlength="2000" name="message" placeholder="酒店、系统，或你现在卡在哪" required=""></textarea>
+</label>
+<button class="big-btn form-send" type="submit">发到我的邮箱 <span>→</span></button>
+<p class="collab-note" id="collabNote" role="status"></p>
+</form>
+</div>
+<div class="contact-side reveal">
+<div class="contact-qr">
+<img alt="公众号二维码" src="公众号二维码.jpg"/>
+<div>
+<div class="k">WeChat</div>
+<div class="v">扫码关注</div>
+<p>公众号分享酒店数字化、产品设计与 AI 实践。合作请使用左侧表单。</p>
+</div>
+</div>
+<a class="contact-item" href="mailto:157851911@qq.com"><span class="k">Email</span><span class="v">157851911@qq.com</span></a>
+<a class="contact-item" href="#projects"><span class="k">Projects</span><span class="v">PMS · 酒店 AI · 自助入住</span></a>
+<div class="contact-item"><span class="k">Status</span><span class="v">接受新项目合作</span></div>
+</div>
+</section>
+<footer>
+<div class="footer-ghost">FELIX</div>
+<div class="footer-row">
+<div>© 2026 Felix</div>
+<div><a href="#products">产品</a> · <a href="#projects">项目</a> · <a href="#focus">专业能力</a> · <a href="#about">关于我</a> · <a href="#contact">联系合作</a> · <a href="#top">回到顶部</a></div>
+</div>
+<div class="footer-beian">
+<a href="https://beian.miit.gov.cn/" rel="noopener" target="_blank">京ICP备2026071282号-1</a>
+</div>
+</footer>
+<div class="article-modal" hidden="" id="articleModal">
+<div class="article-modal-backdrop" data-close-modal=""></div>
+<div aria-labelledby="articleModalTitle" aria-modal="true" class="article-modal-panel" role="dialog">
+<div class="article-modal-header">
+<div>
+<div class="article-modal-kicker" id="articleModalMeta"></div>
+<h2 id="articleModalTitle"></h2>
+</div>
+<div class="article-modal-actions">
+<a class="article-modal-wechat" href="https://mp.weixin.qq.com/" id="articleModalWechat" rel="noopener" target="_blank">公众号原文</a>
+<button aria-label="关闭" class="article-modal-close" data-close-modal="" type="button">×</button>
+</div>
+</div>
+<div class="article-modal-body" id="articleModalBody"></div>
+</div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script>
 (function () {
@@ -1198,5 +1276,5 @@ footer{
   }
 })();
 </script>
-</body>
+<div id="articleList" style="display:none"></div></body>
 </html>
